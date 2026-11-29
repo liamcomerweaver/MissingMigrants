@@ -70,7 +70,7 @@ def load_data(filepath: str) -> pd.DataFrame:
     logger.info(f"Loading data from {filepath}")
     df = pd.read_csv(filepath, parse_dates=['Reported_Date'])
     
-    for col in ['Region', 'Country', 'Migration_Route']:
+    for col in ['Region', 'Country', 'Migration Route']:
         if col in df.columns:
             df[col] = df[col].astype('category')
     
@@ -112,7 +112,7 @@ class DataCache:
         if country != "All":
             mask &= (self.df["Country"] == country)
         if route != "All":
-            mask &= (self.df["Migration_Route"] == route)
+            mask &= (self.df["Migration Route"] == route)
         if cod != "All" and cod in self.df.columns:
             mask &= (self.df[cod] == 1)
         return self.df.index[mask]
@@ -145,7 +145,7 @@ cache = DataCache(MM)
 options_year = build_dropdown_options(MM["Reported_Year"], sort=False)
 options_region = build_dropdown_options(MM["Region"])
 options_country = build_dropdown_options(MM["Country"])
-options_route = build_dropdown_options(MM["Migration_Route"])
+options_route = build_dropdown_options(MM["Migration Route"])
 options_cod = [{'label': 'All', 'value': 'All'}] + [
     {'label': col, 'value': col} for col in COD_COLUMNS if col in MM.columns
 ]
@@ -412,8 +412,8 @@ def update_map(indices):
         lat='Latitude',
         lon='Longitude',
         size='marker_size',
-        color='Migration_Route',
-        hover_name='Migration_Route',
+        color='Migration Route',
+        hover_name='Migration Route',
         hover_data={
             'Number_Dead': True,
             'Minimum_Missing': True,
