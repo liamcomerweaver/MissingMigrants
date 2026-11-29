@@ -29,11 +29,16 @@ import gunicorn
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-COD_COLUMNS = [
-    'Other Accidents', 'Drowning', 'Lack of Shelter, Food, or Water',
-    'Mixed or unknown', 'Sickness', 'Transportation Accident', 'Violence'
-]
-COD_DISPLAY_NAMES = {col: col for col in COD_COLUMNS}
+COD_DISPLAY_NAMES = {
+    'COD_Accidental death': 'Other Accidents',
+    'COD_Drowning': 'Drowning',
+    'COD_Lack of Shelter, Food, or Water': 'Lack of Shelter, Food, or Water',
+    'COD_Mixed or unknown': 'Mixed or unknown',
+    'COD_Sickness / lack of access to adequate healthcare': 'Sickness',
+    'COD_Vehicle accident / death linked to hazardous transport': 'Transportation Accident',
+    'COD_Violence': 'Violence',
+}
+COD_COLUMNS = list(COD_DISPLAY_NAMES)
 
 CHART_LAYOUT = {"plot_bgcolor": "rgba(0, 0, 0, 0)", "paper_bgcolor": "rgba(0, 0, 0, 0)"}
 COLOR_SCHEME = px.colors.sequential.RdBu
