@@ -1,0 +1,27 @@
+
+.mm-ticker { position: sticky; top: 0; z-index: 1100; display: flex; align-items: stretch;
+             background: #1f1f1f; color: #f5f1ea; border-radius: 6px; overflow: hidden;
+             font-size: 0.9rem; margin-bottom: 0.75rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.mm-ticker-label { flex: none; background: #CC7A29; color: #fff; font-weight: 700; letter-spacing: 0.08em;
+                   font-size: 0.75rem; padding: 0.6rem 0.9rem; display: flex; align-items: center; }
+.mm-ticker-window { flex: 1; overflow: hidden; white-space: nowrap; }
+.mm-ticker-track { display: inline-block; padding-left: 100%; animation: mm-ticker-scroll linear infinite; }
+.mm-ticker-window:hover .mm-ticker-track,
+.mm-ticker-window:focus-within .mm-ticker-track { animation-play-state: paused; }
+@keyframes mm-ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.mm-ticker-item { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0; }
+.mm-ticker-item::after { content: "●"; color: #CC7A29; font-size: 0.5rem; margin: 0 1.75rem; }
+.mm-ticker-date { color: #e0a463; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; }
+.mm-ticker-story { background: none; border: none; color: inherit; padding: 0; cursor: pointer; font: inherit; }
+.mm-ticker-story:hover { text-decoration: underline; }
+.mm-ticker-place { color: #b9b2a8; font-size: 0.8rem; }
+.mm-ticker-item a { color: #f2c48d; font-weight: 600; font-size: 0.8rem; }
+.mm-ticker-toggle { flex: none; background: #2d2d2d; color: #f5f1ea; border: none; border-left: 1px solid #444;
+                    font-size: 0.75rem; padding: 0 0.9rem; cursor: pointer; }
+.mm-ticker-toggle:hover { background: #3a3a3a; }
+.mm-story-open { background: none; border: none; padding: 0; text-align: left; color: inherit; cursor: pointer; }
+.mm-story-open:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .mm-ticker-track { animation: none; padding-left: 0.9rem; }
+  .mm-ticker-window { overflow-x: auto; }
+}
